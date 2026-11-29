@@ -12,7 +12,7 @@ export const profile = {
   hook: 'Building agentic AI applications that solve real operational bottlenecks',
   location: 'Edmonton, Alberta, Canada',
   intro:
-    'Machine Learning Engineer focused on agentic AI: building agent systems, testing how they hold up under load and failure, and benchmarking the LLMs behind them on on-premises and edge hardware.',
+    'Machine Learning Engineer focused on agentic AI: building agent systems, testing how they hold up under load and failure, and benchmarking the LLMs behind them on on-premises hardware.',
   email: 'maxlanoil4000@gmail.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/m-lanoil' },
