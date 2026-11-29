@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import projects from '../data/projects.json';
+import { profile, focusAreas } from '../data/resume';
+---
+<Base
+  title={`${profile.name} · ${profile.headline}`}
+  description={profile.intro}
+>
+  <header class="hero wrap">
+    <img src="/headshot.jpg" alt={`Portrait of ${profile.name}`} width="128" height="128" />
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="headline">{profile.headline}</p>
+      <p class="hook">{profile.hook}</p>
+      <nav class="links" aria-label="Contact">
+        {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="about">
+      <h2 id="about">About me</h2>
+      <div class="prose">
+        <p>
+          I'm a Machine Learning Engineer at M2M Tech, where I started as an intern in September 2024. I moved to
+          full time in May 2026 as I finished my degree. My work is in
+          agentic AI. I build agent workflows and multi-agent systems, test how they hold up under load and failure, and
+          benchmark the LLMs behind them on on-premises and edge hardware. I'm also technical lead in enterprise sales
+          conversations, and I present technical demos to clients. My background is in mathematics, with a BA from the
+          University of Alberta. I'm always happy to connect with teams building agentic AI applications.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Where to start</h2>
+      <div class="grid guide">
+        <a class="card guide-card" href="/resume/">
+          <h3>Resume →</h3>
+          <p>The one-page version: highlights from each role, skills and education. You can print it or save it as a PDF.</p>
+        </a>
+        <a class="card guide-card" href="/projects/">
+          <h3>Projects →</h3>
+          <p>
+            Code I've built and published, starting with {projects.length === 1 ? 'my pinned GitHub project' : 'my pinned GitHub projects'}, with links to the source.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="focus">
+      <h2 id="focus">What I've worked on</h2>
+      <div class="grid">
+        {focusAreas.map((f) => (
+          <div class="card">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

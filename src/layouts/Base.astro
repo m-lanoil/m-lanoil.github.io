@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/resume';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const tabs = [
+  { href: '/', label: 'About' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/projects/', label: 'Projects' },
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/headshot.jpg', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/">{profile.name}</a>
+        <nav class="tabs" aria-label="Site">
+          {tabs.map((t) => (
+            <a href={t.href} aria-current={here === t.href ? 'page' : undefined}>{t.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="wrap site-footer muted no-print">
+      <p>
+        {profile.location} ·{' '}
+        {profile.links.map((l) => <><a href={l.href}>{l.label}</a> · </>)}
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+    </footer>
+  </body>
+</html>

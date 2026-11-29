@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, resumeSkills, experience, education, certifications } from '../data/resume';
+
+const roles = experience.map((r) => ({ ...r, bullets: r.bullets.filter((b) => b.onResume) }));
+const contact = [
+  { label: profile.email, href: `mailto:${profile.email}` },
+  ...profile.links.map((l) => ({ label: l.href.replace(/^https:\/\/(www\.)?/, ''), href: l.href })),
+];
+---
+<Base title={`Resume · ${profile.name}`} description={`One-page resume of ${profile.name}, ${profile.headline}.`}>
+  <main class="wrap page">
+    <div class="resume-actions no-print">
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <article class="resume">
+      <header class="resume-head">
+        <h1>{profile.name}</h1>
+        <p class="headline">{profile.headline} · {profile.focus}</p>
+        <p class="contact">
+          {profile.location}
+          {contact.map((c) => <> · <a href={c.href}>{c.label}</a></>)}
+        </p>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>{profile.intro}</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {roles.map((role) => (
+          <div class="resume-role">
+            <div class="role-head">
+              <h3>{role.title} <span class="org">· {role.org}</span></h3>
+              <p class="muted">{role.dates} · {role.location}</p>
+            </div>
+            <ul>{role.bullets.map((b) => <li>{b.text}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <p>{resumeSkills.join(' · ')}</p>
+      </section>
+
+      <section>
+        <h2>Education & Certifications</h2>
+        {education.map((e) => (
+          <div class="role-head">
+            <p><strong>{e.degree}</strong>, {e.school}</p>
+            <p class="muted">{e.dates}</p>
+          </div>
+        ))}
+        <p>{certifications.join(' · ')}</p>
+      </section>
+    </article>
+  </main>
+</Base>

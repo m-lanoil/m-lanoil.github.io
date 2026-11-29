@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+  homepage: string | null;
+  stars: number;
+  language: string | null;
+  languageColor: string | null;
+  topics: string[];
+}
+const { name, description, url, homepage, stars, language, languageColor, topics } = Astro.props;
+---
+<article class="card project">
+  <h3><a href={url}>{name}</a></h3>
+  {description && <p>{description}</p>}
+  {topics.length > 0 && (
+    <ul class="tags">{topics.map((t) => <li>{t}</li>)}</ul>
+  )}
+  <footer>
+    {language && (
+      <span class="lang"><span class="dot" style={`background:${languageColor ?? 'currentColor'}`}></span>{language}</span>
+    )}
+    {stars > 0 && <span>★ {stars}</span>}
+    {homepage && <a href={homepage}>Live ↗</a>}
+    <a href={url}>Source ↗</a>
+  </footer>
+</article>
