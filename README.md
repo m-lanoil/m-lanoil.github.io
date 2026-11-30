@@ -4,7 +4,7 @@ Astro static site for Magnus Lanoil, deployed to GitHub Pages at https://m-lanoi
 
 ## Pages
 
-- `/` (`src/pages/index.astro`): **About**. A short bio, plus a "Where to start" section pointing visitors to the other two tabs.
+- `/` (`src/pages/index.astro`): **About**. A short bio, what I've worked on, then a "See more" section pointing visitors to the other two tabs.
 - `/resume/` (`src/pages/resume.astro`): the **one-page resume**. It shows only the bullets marked `onResume: true` in `resume.ts`. Its print styles fit a single Letter page, so **Print / Save as PDF** produces a clean PDF.
 - `/projects/` (`src/pages/projects.astro`): **Projects**. The pinned GitHub repos. Experience lives only on the resume.
 

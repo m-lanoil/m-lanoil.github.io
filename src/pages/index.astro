@@ -35,8 +35,20 @@ import { profile, focusAreas } from '../data/resume';
       </div>
     </section>
 
+    <section aria-labelledby="focus">
+      <h2 id="focus">What I've worked on</h2>
+      <div class="grid">
+        {focusAreas.map((f) => (
+          <div class="card">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
     <section aria-labelledby="start">
-      <h2 id="start">Where to start</h2>
+      <h2 id="start">See more</h2>
       <div class="grid guide">
         <a class="card guide-card" href="/resume/">
           <h3>Resume →</h3>
@@ -48,18 +60,6 @@ import { profile, focusAreas } from '../data/resume';
             Code I've built and published, starting with {projects.length === 1 ? 'my pinned GitHub project' : 'my pinned GitHub projects'}, with links to the source.
           </p>
         </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="focus">
-      <h2 id="focus">What I've worked on</h2>
-      <div class="grid">
-        {focusAreas.map((f) => (
-          <div class="card">
-            <h3>{f.title}</h3>
-            <p>{f.body}</p>
-          </div>
-        ))}
       </div>
     </section>
   </main>
