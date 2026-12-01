@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, resumeSkills, experience, education, certifications } from '../data/resume';
+import { profile, resumeSkills, resumeProjects, experience, education, certifications } from '../data/resume';
 
 const roles = experience.map((r) => ({ ...r, bullets: r.bullets.filter((b) => b.onResume) }));
 const contact = [
@@ -43,8 +43,21 @@ const contact = [
       </section>
 
       <section>
+        <h2>Projects</h2>
+        {resumeProjects.map((p) => (
+          <div class="resume-role">
+            <div class="role-head">
+              <h3><a href={p.url}>{p.name}</a></h3>
+              <p class="muted">{p.dates}</p>
+            </div>
+            <ul><li>{p.text}</li></ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
         <h2>Skills</h2>
-        <p>{resumeSkills.join(' · ')}</p>
+        {resumeSkills.map((g) => <p><strong>{g.label}:</strong> {g.items.join(' · ')}</p>)}
       </section>
 
       <section>

@@ -34,7 +34,7 @@ export const focusAreas = [
     body: 'Benchmarked a 70B LLM on a single GPU for an on-premises voice agent with vLLM and FP8 quantization, and built TensorRT-LLM from source on NVIDIA Jetson edge hardware.',
   },
   {
-    title: 'Edge AI & Computer Vision',
+    title: 'Edge Computer Vision',
     body: 'Trained and exported lightweight vision models (PyTorch, ONNX) as the prototype for a Jetson-based edge compliance system.',
   },
   {
@@ -43,17 +43,22 @@ export const focusAreas = [
   },
 ];
 
-// Pinned skills under the focus cards, ordered to follow them. Each traces to a
-// master_resume.md Skills Bank entry (owner-approved 2026-11-29).
-export const stack = [
-  'Agentic AI Development', 'MCP', 'Python',
-  'Agent Evaluation', 'LLM Evaluation', 'Load Testing', 'Fault Injection', 'k6',
-  'LLM Inference', 'vLLM', 'TensorRT-LLM',
-  'Edge AI', 'NVIDIA Jetson', 'PyTorch',
+// Resume Skills line (owner-chosen 2026-12-01): keywords drawn from the bullets and
+// project shown on /resume, so each skill is backed on the page.
+export const resumeSkills: { label: string; items: string[] }[] = [
+  { label: 'AI/ML', items: ['Multi-Agent Systems', 'Agent Evaluation', 'Load Testing', 'Fault Injection', 'Quantization', 'Computer Vision', 'NLP', 'Data Engineering'] },
+  { label: 'Tools', items: ['Python', 'SQL', 'PyTorch', 'LangChain', 'vLLM', 'MCP', 'Claude Code', 'AWS', 'GitHub Actions'] },
 ];
 
-// Resume Skills line: the pinned skills plus those the resume's intern bullet uses.
-export const resumeSkills = [...stack, 'SQL', 'scikit-learn'];
+// Projects section of /resume (master Proj-1; wording as in career-ops cv.md).
+export const resumeProjects = [
+  {
+    name: 'claude-agents-harness',
+    url: 'https://github.com/m-lanoil/claude-agents-harness',
+    dates: 'March 2026 – November 2026',
+    text: 'Built a Claude Code multi-agent harness with Python, three FastMCP servers and an Agent SDK coordinator, routing human-approved task briefs to five worker agents with sandboxed permissions, file-based knowledge memory and logging, with offline tests in GitHub Actions CI.',
+  },
+];
 
 export type Role = {
   title: string;
@@ -71,9 +76,9 @@ export const experience: Role[] = [
     dates: 'May 2026 – Present',
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
-      { label: 'Edge AI & Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier from scratch in PyTorch on AWS (2,000+ site images) and exported it to ONNX as the Jetson maritime PPE prototype: 90%+ precision, 85%+ recall.' },
-      { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell with vLLM (FP8) for a 3-user on-premises voice agent, meeting the 10 tok/s-per-user target at ~19 tok/s (1.9× margin).' },
-      { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built the eval and load-testing suite for a live cloud-lab agent (k6, 23 golden cases, 7-question eval pack, 4 fault scripts); across 8 fault runs, failures returned errors or timeouts, not made-up answers.' },
+      { label: 'Edge Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier in PyTorch on AWS with 2,000+ site images and exported it to ONNX as the Jetson maritime PPE classification prototype, improving precision by 20 and recall by 15 points over the baseline.' },
+      { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell with vLLM and FP8 quantization for a multi-user on-premises voice agent, meeting the 10 tok/s-per-user target with a 1.9× margin.' },
+      { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an eval and load-testing suite for a live cloud-lab agent using k6 and fault injection scripts, showing that across 8 runs, failures returned errors or timeouts, not made-up answers.' },
       { label: 'Market Research & Roadmapping', text: 'Ran market research for a new AI-agent data-center digital twin product (40+ sources, 59 user reviews, 8 vendors), producing a decision record separating findings from assumptions and a two-stage roadmap from demo to MVP.' },
       { label: 'Pre-Sales & Technical Demos', onResume: true, text: 'Delivered a 45-minute technical demo of an internal healthcare triage app as one of 4 presenters, walking a prospective client through 10+ technical criteria and feasibility questions, after which the client requested a proof of concept.' },
     ],
@@ -84,8 +89,8 @@ export const experience: Role[] = [
     dates: 'September 2024 – May 2026',
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
-      { label: 'Data Engineering & Analytics', onResume: true, text: 'Technical project lead on a real estate analytics project: unified ~100K rows of multi-source SQL data and built the scikit-learn sale price model (R² ~0.85) plus sale-probability and time-on-market models.' },
-      { label: 'LLM & NLP Systems', onResume: true, text: 'Helped build and evaluate LLM named entity recognition and social listening systems for 2 clients (maritime, government), benchmarking 3+ LLMs and extracting 5+ entity types at 0.8+ F1 to replace manual review.' },
+      { label: 'Data Engineering & Analytics', onResume: true, text: 'Technical project lead on a real estate analytics project, unifying ~100K rows of multi-source SQL data and building the scikit-learn sale price model (R² ~0.85).' },
+      { label: 'LLM & NLP Systems', onResume: true, text: 'Built an LLM social listening system and evaluated LLM named entity recognition with LangChain for 2 clients (maritime, government), benchmarking 3+ LLMs and extracting 5+ entity types at 0.8+ F1 to replace manual review.' },
       { label: 'Digital Twins & Robotics APIs', text: 'Built REST APIs controlling repair-robot movement in an NVIDIA Omniverse factory digital twin.' },
       { label: 'Forecasting & Mathematical Modeling', text: 'Modeled wave-energy interactions with buoy-mounted wave energy converters (WECs) and built scikit-learn time-series models predicting emissions from paired process and emissions data.' },
       { label: 'Customer Segmentation', text: 'Built customer segmentation models (3+ segments) to target clothing sales.' },
