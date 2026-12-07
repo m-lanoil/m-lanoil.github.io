@@ -7,7 +7,7 @@
 
 export const profile = {
   name: 'Magnus Lanoil',
-  headline: 'Machine Learning Engineer',
+  headline: 'Machine Learning/AI Engineer',
   focus: 'Agentic AI', // short tag for the resume header
   hook: 'Building agentic AI applications that solve real operational bottlenecks',
   location: 'Edmonton, Alberta, Canada',
@@ -23,11 +23,11 @@ export const profile = {
 export const focusAreas = [
   {
     title: 'Building Agentic Systems',
-    body: 'Contributed Python components to a team-designed agentic workflow that turns traffic forecasts into operator recommendations, and built a multi-agent harness where an orchestrator routes tasks to worker agents backed by MCP servers.',
+    body: 'Built a multi-agent harness (personal project) where an orchestrator routes tasks to worker agents backed by MCP servers, and contributed Python components to a team-designed agentic workflow that turns traffic forecasts into operator recommendations.',
   },
   {
     title: 'Agent & LLM Evaluation',
-    body: 'Stress-tested a live agent with k6 load, fault injection, golden datasets, and adversarial evals to check whether failures returned errors instead of made-up answers.',
+    body: 'Stress-tested a live agent with k6 load, fault injection, golden test cases, and adversarial evals to check whether failures returned errors instead of made-up answers.',
   },
   {
     title: 'Serving Models for Agents',
@@ -39,7 +39,7 @@ export const focusAreas = [
   },
   {
     title: 'Technical Leadership',
-    body: 'Served as technical lead across enterprise sales cycles, answered feasibility questions with buyers, and turned market research into a roadmap for a new AI-agent product.',
+    body: 'Answered feasibility questions with buyers, served as technical lead across enterprise sales cycles, and turned market research into a roadmap for a new AI-agent product.',
   },
 ];
 
@@ -76,9 +76,9 @@ export const experience: Role[] = [
     dates: 'May 2026 – Present',
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
-      { label: 'Edge Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier in PyTorch on AWS with 2,000+ site images and exported it to ONNX as the Jetson maritime PPE classification prototype, improving precision by 20 and recall by 15 points over the baseline.' },
-      { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell with vLLM and FP8 quantization for a multi-user on-premises voice agent, meeting the 10 tok/s-per-user target with a 1.9× margin.' },
       { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an eval and load-testing suite for a live cloud-lab agent using k6 and fault injection scripts, showing that across 8 runs, failures returned errors or timeouts, not made-up answers.' },
+      { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell with vLLM and FP8 quantization for a multi-user on-premises voice agent, meeting the 10 tok/s-per-user target with a 1.9× margin.' },
+      { label: 'Edge Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier in PyTorch on AWS with 2,000+ site images and exported it to ONNX as the Jetson maritime PPE classification prototype, improving precision by 20 and recall by 15 points over the baseline.' },
       { label: 'Market Research & Roadmapping', text: 'Ran market research for a new AI-agent data-center digital twin product (40+ sources, 59 user reviews, 8 vendors), producing a decision record separating findings from assumptions and a two-stage roadmap from demo to MVP.' },
       { label: 'Pre-Sales & Technical Demos', onResume: true, text: 'Delivered a 45-minute technical demo of an internal healthcare triage app as one of 4 presenters, walking a prospective client through 10+ technical criteria and feasibility questions, after which the client requested a proof of concept.' },
     ],
