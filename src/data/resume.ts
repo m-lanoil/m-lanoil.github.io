@@ -73,7 +73,7 @@ export const experience: Role[] = [
   {
     title: 'Machine Learning Engineer',
     org: 'M2M Tech',
-    dates: 'May 2026 – Present',
+    dates: 'May 2026 – December 2026',
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
       { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an eval and load-testing suite for a live cloud-lab agent using k6 and fault injection scripts, showing that across 8 runs, failures returned errors or timeouts, not made-up answers.' },
