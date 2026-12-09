@@ -1,7 +1,7 @@
 [
   {
     "name": "claude-agents-harness",
-    "description": "Claude Code multi-agent harness: an orchestrator routes tasks to five grounded workers backed by three MCP servers",
+    "description": "Claude Code multi-agent harness: an orchestrator routes tasks to five grounded workers backed by four MCP servers",
     "url": "https://github.com/m-lanoil/claude-agents-harness",
     "homepage": null,
     "stars": 0,
