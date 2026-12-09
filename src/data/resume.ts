@@ -56,7 +56,7 @@ export const resumeProjects = [
     name: 'claude-agents-harness',
     url: 'https://github.com/m-lanoil/claude-agents-harness',
     dates: 'March 2026 – November 2026',
-    text: 'Built a Claude Code multi-agent harness with Python, three FastMCP servers and an Agent SDK coordinator, routing human-approved task briefs to five worker agents with sandboxed permissions, file-based knowledge memory and logging, with offline tests in GitHub Actions CI.',
+    text: 'Built a Claude Code multi-agent harness with Python, four FastMCP servers and an Agent SDK coordinator, routing human-approved task briefs to five worker agents with sandboxed permissions, file-based knowledge memory and logging, with offline tests in GitHub Actions CI.',
   },
 ];
 
