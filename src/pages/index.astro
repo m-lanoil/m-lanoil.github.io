@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import projects from '../data/projects.json';
-import { profile, focusAreas } from '../data/resume';
+import { profile } from '../data/resume';
 ---
 <Base
   title={`${profile.name} · ${profile.headline}`}
@@ -25,31 +24,17 @@ import { profile, focusAreas } from '../data/resume';
       <h2 id="about">About me</h2>
       <div class="prose">
         <p>
-          I was a Machine Learning Engineer at M2M Tech from May 2026 to December 2026, after interning there from
-          September 2024 while I finished my degree. My work is in
-          agentic AI. I build agent workflows and multi-agent systems, test how they hold up under load and failure, and
-          benchmark the LLMs behind them on on-premises hardware. I've also served as technical lead in enterprise sales
-          conversations and presented a technical demo to a prospective client. My background is in mathematics, with a BA from the
-          University of Alberta. I'm now looking for my next ML/AI engineering role, and I'm always happy to connect with
-          teams building agentic AI applications.
+          I'm a machine learning and AI engineer who builds agentic systems and checks that they hold up when things go
+          wrong. Over three years of research, a long-term internship and a full-time role, I've built
+          multi-agent systems on MCP servers, stress-tested a live agent under load and injected faults, and benchmarked a
+          70B LLM on a single on-premises GPU. I've also trained a vision model for edge hardware and served as technical
+          lead with prospective clients. My background is in mathematics, with a BA from the University of Alberta. I'm
+          now looking for my next ML/AI engineering role, and I'm always happy to talk with teams building agentic AI.
         </p>
       </div>
     </section>
 
-    <section aria-labelledby="focus">
-      <h2 id="focus">What I've worked on</h2>
-      <div class="grid">
-        {focusAreas.map((f) => (
-          <div class="card">
-            <h3>{f.title}</h3>
-            <p>{f.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section aria-labelledby="start">
-      <h2 id="start">See more</h2>
+    <section aria-label="Resume and projects">
       <div class="grid guide">
         <a class="card guide-card" href="/resume/">
           <h3>Resume →</h3>
@@ -57,9 +42,7 @@ import { profile, focusAreas } from '../data/resume';
         </a>
         <a class="card guide-card" href="/projects/">
           <h3>Projects →</h3>
-          <p>
-            Code I've built and published, starting with {projects.length === 1 ? 'my pinned GitHub project' : 'my pinned GitHub projects'}, with links to the source.
-          </p>
+          <p>Code I've built and published, with links to the source.</p>
         </a>
       </div>
     </section>

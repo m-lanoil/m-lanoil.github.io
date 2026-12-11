@@ -10,7 +10,7 @@ Astro static site for Magnus Lanoil, deployed to GitHub Pages at https://m-lanoi
 
 ## Content
 
-- `src/data/resume.ts`: profile, focus areas, experience, education. It is copied from the approved LinkedIn text in `../repo-resume-linkedin/linkedin_profile.md`, which already respects the disclosure limits in that repo's `decisions.md`. When the profile changes, update this file to match. Don't paste master-resume bullets in directly.
+- `src/data/resume.ts`: profile, resume skills and projects, experience, education. It is copied from the approved LinkedIn text in `../repo-resume-linkedin/linkedin_profile.md`, which already respects the disclosure limits in that repo's `decisions.md`. When the profile changes, update this file to match. Don't paste master-resume bullets in directly.
 - `src/data/projects.json`: the GitHub pinned repos. `npm run build` regenerates it with `scripts/fetch-pinned.mjs`, using `GITHUB_TOKEN` or `gh auth token`. If no token is available or the fetch fails, it keeps the committed copy.
 - `public/headshot.jpg`: the portrait.
 - `public/og.png`: the 1200×627 link-preview card that LinkedIn, Slack and others show. Its source is `scripts/og-card.html`, and the command to regenerate it is in that file. If you change the hook, regenerate the card, then use LinkedIn's Post Inspector to refresh LinkedIn's cached copy.
