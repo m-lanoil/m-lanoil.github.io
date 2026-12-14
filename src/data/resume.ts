@@ -57,7 +57,6 @@ export const experience: Role[] = [
       { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an automated evaluation and load-testing suite for a live cloud-lab agent using k6, fault injection scripts, golden test cases, and adversarial evals, verifying graceful degradation by ensuring failures returned explicit errors or timeouts rather than hallucinations under load.' },
       { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell GPU with vLLM and FP8 quantization for a multi-user on-premises voice agent, achieving 19 tok/s per user (1.9× the 10 tok/s target).' },
       { label: 'Edge Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier in PyTorch on AWS with 2,000+ site images and exported it to ONNX as the Jetson maritime PPE classification prototype, improving precision by 20 points and recall by 15 points over the baseline.' },
-      { label: 'Market Research & Roadmapping', text: 'Ran market research for a new AI-agent data-center digital twin product (40+ sources, 59 user reviews, 8 vendors), producing a decision record separating findings from assumptions and a two-stage roadmap from demo to MVP.' },
       { label: 'Pre-Sales & Technical Demos', onResume: true, text: 'Co-led a 45-minute technical demo of an internal healthcare triage app, walking a prospective client through 10+ technical criteria and architecture feasibility questions to secure a proof-of-concept request.' },
     ],
   },
@@ -69,9 +68,6 @@ export const experience: Role[] = [
     bullets: [
       { label: 'Data Engineering & Analytics', onResume: true, text: 'Technical project lead on a real estate analytics project, unifying ~100K rows of multi-source SQL data and building a scikit-learn sale price model (R² = 0.85).' },
       { label: 'LLM & NLP Systems', onResume: true, text: 'Built an LLM social listening system and evaluated LLM named entity recognition with LangChain for 2 clients (maritime, government), benchmarking 3+ LLMs and extracting 5+ entity types at 0.8+ F1 to replace manual review.' },
-      { label: 'Digital Twins & Robotics APIs', text: 'Built REST APIs controlling repair-robot movement in an NVIDIA Omniverse factory digital twin.' },
-      { label: 'Forecasting & Mathematical Modeling', text: 'Modeled wave-energy interactions with buoy-mounted wave energy converters (WECs) and built scikit-learn time-series models predicting emissions from paired process and emissions data.' },
-      { label: 'Customer Segmentation', text: 'Built customer segmentation models (3+ segments) to target clothing sales.' },
     ],
   },
   {
