@@ -71,7 +71,7 @@ export const experience: Role[] = [
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
       { label: 'Data Engineering & Analytics', onResume: true, text: 'Technical project lead on a real estate analytics project, unifying ~100K rows of multi-source SQL data and building a scikit-learn sale price model (R² = 0.85).' },
-      { label: 'LLM & NLP Systems', onResume: true, text: 'Built an LLM social listening system and evaluated LLM named entity recognition with LangChain for 2 clients (maritime, government), benchmarking 3+ LLMs and extracting 5+ entity types at 0.8+ F1 to replace manual review.' },
+      { label: 'LLM & NLP Systems', onResume: true, text: 'Helped ship an LLM named entity recognition product to production in one week for a client, evaluating 3+ LLMs with LangChain and extracting 5+ entity types at 0.8+ F1 to replace manual review.' },
     ],
   },
   {
