@@ -4,13 +4,13 @@ Astro static site for Magnus Lanoil, deployed to GitHub Pages at https://m-lanoi
 
 ## Pages
 
-- `/` (`src/pages/index.astro`): **About**. A short bio, what I've worked on, then a "See more" section pointing visitors to the other two tabs.
+- `/` (`src/pages/index.astro`): **About**. A hero with location and contact links, a short bio, then cards linking to the other two tabs.
 - `/resume/` (`src/pages/resume.astro`): the **one-page resume**. It shows only the bullets marked `onResume: true` in `resume.ts`. **Download PDF** serves the RenderCV-typeset version of the same content, and the page is styled to match it.
 - `/projects/` (`src/pages/projects.astro`): **Projects**. The pinned GitHub repos. Experience lives only on the resume.
 
 ## Content
 
-- `src/data/resume.ts`: profile, resume skills and projects, experience, education. It is copied from the approved LinkedIn text in `../repo-resume-linkedin/linkedin_profile.md`, which already respects the disclosure limits in that repo's `decisions.md`. When the profile changes, update this file to match. Don't paste master-resume bullets in directly.
+- `src/data/resume.ts`: profile, resume skills and projects, experience, education. It is copied from the approved LinkedIn text in `../repo-resume-linkedin/linkedin_profile.md`, which already respects the disclosure limits in that repo's `decisions.md`. When the profile changes, propose the matching edit here (`instructions/site_sync.md` in that repo). The agent-evaluation and Research Assistant bullets are deliberately shorter than LinkedIn's. Don't paste master-resume bullets in directly.
 - `public/Magnus_Lanoil_Resume.pdf`: generated, not committed. `scripts/build-resume-pdf.mjs` builds it from `resume.ts` with [RenderCV](https://github.com/rendercv/rendercv) (theme `engineeringresumes`, version pinned in the script). It needs [`uv`](https://docs.astral.sh/uv/) and Node 22.18 or later. The build stops if the PDF is longer than one page.
 - `src/data/projects.json`: the GitHub pinned repos. `npm run build` regenerates it with `scripts/fetch-pinned.mjs`, using `GITHUB_TOKEN` or `gh auth token`. If no token is available or the fetch fails, it keeps the committed copy.
 - `public/headshot.jpg`: the portrait.
