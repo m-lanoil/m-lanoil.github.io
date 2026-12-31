@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { profile, resumeSkills, resumeProjects, experience, education, certifications } from '../data/resume';
 
+// Same month abbreviations as the PDF.
+const short = (dates: string) =>
+  dates.replace(/January|February|March|April|August|September|October|November|December/g, (m) => (m === 'September' ? 'Sept' : m.slice(0, 3)));
 const roles = experience.map((r) => ({ ...r, bullets: r.bullets.filter((b) => b.onResume) }));
 const contact = [
   { label: profile.email, href: `mailto:${profile.email}` },
@@ -11,7 +14,7 @@ const contact = [
 <Base title={`Resume · ${profile.name}`} description={`One-page resume of ${profile.name}, ${profile.headline}.`}>
   <main class="wrap page">
     <div class="resume-actions no-print">
-      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="button" href="/Magnus_Lanoil_Resume.pdf" download>Download PDF</a>
     </div>
 
     <article class="resume">
@@ -20,7 +23,7 @@ const contact = [
         <p class="headline">{profile.headline} · {profile.focus}</p>
         <p class="contact">
           {profile.location}
-          {contact.map((c) => <> · <a href={c.href}>{c.label}</a></>)}
+          {contact.map((c) => <> | <a href={c.href}>{c.label}</a></>)}
         </p>
       </header>
 
@@ -29,8 +32,8 @@ const contact = [
         {roles.map((role) => (
           <div class="resume-role">
             <div class="role-head">
-              <h3>{role.title} <span class="org">· {role.org}</span></h3>
-              <p class="muted">{role.dates} · {role.location}</p>
+              <h3>{role.title}<span class="org">, {role.org} – {role.location}</span></h3>
+              <p>{short(role.dates)}</p>
             </div>
             <ul>{role.bullets.map((b) => <li>{b.text}</li>)}</ul>
           </div>
@@ -43,16 +46,16 @@ const contact = [
           <div class="resume-role">
             <div class="role-head">
               <h3><a href={p.url}>{p.name}</a></h3>
-              <p class="muted">{p.dates}</p>
+              <p>{short(p.dates)}</p>
             </div>
-            <ul><li>{p.text}</li></ul>
+            <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
           </div>
         ))}
       </section>
 
       <section>
         <h2>Skills</h2>
-        {resumeSkills.map((g) => <p><strong>{g.label}:</strong> {g.items.join(' · ')}</p>)}
+        {resumeSkills.map((g) => <p><strong>{g.label}:</strong> {g.items.join(', ')}</p>)}
       </section>
 
       <section>
@@ -60,7 +63,7 @@ const contact = [
         {education.map((e) => (
           <div class="role-head">
             <p><strong>{e.degree}</strong>, {e.school}</p>
-            <p class="muted">{e.dates}</p>
+            <p>{short(e.dates)}</p>
           </div>
         ))}
         <p>{certifications.join(' · ')}</p>

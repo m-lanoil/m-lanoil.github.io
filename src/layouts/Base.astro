@@ -5,8 +5,9 @@ import { profile } from '../data/resume';
 interface Props {
   title: string;
   description: string;
+  footer?: boolean; // contact footer, for pages that don't show contact details themselves
 }
-const { title, description } = Astro.props;
+const { title, description, footer = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const tabs = [
@@ -47,12 +48,14 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
       </div>
     </header>
     <slot />
-    <footer class="wrap site-footer muted no-print">
-      <p>
-        {profile.location} ·{' '}
-        {profile.links.map((l) => <><a href={l.href}>{l.label}</a> · </>)}
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </p>
-    </footer>
+    {footer && (
+      <footer class="wrap site-footer muted no-print">
+        <p>
+          {profile.location} ·{' '}
+          {profile.links.map((l) => <><a href={l.href}>{l.label}</a> · </>)}
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </p>
+      </footer>
+    )}
   </body>
 </html>

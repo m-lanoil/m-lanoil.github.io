@@ -11,6 +11,7 @@ import { profile } from '../data/resume';
     <div>
       <h1>{profile.name}</h1>
       <p class="headline">{profile.headline}</p>
+      <p class="location muted">{profile.location}</p>
       <p class="hook">{profile.hook}</p>
       <nav class="links" aria-label="Contact">
         {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -38,7 +39,7 @@ import { profile } from '../data/resume';
       <div class="grid guide">
         <a class="card guide-card" href="/resume/">
           <h3>Resume →</h3>
-          <p>Highlights from each role, projects, skills and education. You can print it or save it as a PDF.</p>
+          <p>Highlights from each role, projects, skills and education. You can also download it as a PDF.</p>
         </a>
         <a class="card guide-card" href="/projects/">
           <h3>Projects →</h3>

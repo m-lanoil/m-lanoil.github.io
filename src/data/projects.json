@@ -7,6 +7,30 @@
     "stars": 0,
     "language": "Python",
     "languageColor": "#3572A5",
-    "topics": []
+    "topics": [
+      "claude-agent-sdk",
+      "claude-code",
+      "fastmcp",
+      "mcp",
+      "multi-agent",
+      "python"
+    ]
+  },
+  {
+    "name": "agent-harness-evals",
+    "description": "Evaluation pipeline for a multi-agent harness: checks traces of real work against the agents' rules and feeds the results back for human review",
+    "url": "https://github.com/m-lanoil/agent-harness-evals",
+    "homepage": null,
+    "stars": 0,
+    "language": "Python",
+    "languageColor": "#3572A5",
+    "topics": [
+      "agent-evaluation",
+      "evals",
+      "json-schema",
+      "python",
+      "sqlite",
+      "tracing"
+    ]
   }
 ]

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "pinned": "node scripts/fetch-pinned.mjs",
-    "build": "node scripts/fetch-pinned.mjs && astro build",
+    "resume-pdf": "node scripts/build-resume-pdf.mjs",
+    "build": "node scripts/fetch-pinned.mjs && node scripts/build-resume-pdf.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check"
   },

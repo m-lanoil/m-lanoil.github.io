@@ -33,6 +33,7 @@ a:hover { text-decoration: underline; }
 h1, h2, h3 { line-height: 1.25; margin: 0; }
 p { margin: 0.4rem 0; }
 
+@media screen { main.wrap:last-child { padding-bottom: 3rem; } }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
 .muted { color: var(--muted); }
 
@@ -41,6 +42,7 @@ p { margin: 0.4rem 0; }
 .hero h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
 .headline { font-weight: 600; margin-top: 0.25rem; }
 .headline span { color: var(--muted); font-weight: 500; }
+.location { font-size: 0.93rem; margin: 0.1rem 0 0; }
 .hook { font-size: 1.15rem; line-height: 1.45; max-width: 52ch; margin-top: 0.4rem; }
 .summary { max-width: 60ch; color: var(--muted); }
 .links { display: flex; gap: 1.25rem; margin-top: 0.75rem; font-weight: 500; }
@@ -89,29 +91,33 @@ section > h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.0
 .guide-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
 .guide-card h3 { color: var(--accent); }
 
-/* One-page resume */
-.resume-actions { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-.resume-actions button { font: inherit; font-size: 0.9rem; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer; }
-.resume { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 2rem 2.25rem; font-size: 0.92rem; line-height: 1.45; }
-.resume-head h1 { font-size: 1.7rem; }
-.resume-head .headline { margin: 0.15rem 0; }
-.resume .contact { font-size: 0.85rem; color: var(--muted); }
-.resume section { border-top: 0; padding: 0.9rem 0 0; }
-.resume section > h2 { margin-bottom: 0.4rem; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 0.2rem; }
-.resume-role + .resume-role { margin-top: 0.6rem; }
-.resume h3 { font-size: 0.98rem; }
+/* One-page resume: styled to match the PDF (RenderCV, engineeringresumes theme) */
+.resume-actions { display: flex; justify-content: flex-end; margin-bottom: 1.25rem; }
+.button { font-size: 0.9rem; font-weight: 600; color: var(--bg); background: var(--accent); border-radius: 8px; padding: 0.5rem 0.9rem; }
+.resume { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 2.5rem; font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; font-size: 0.95rem; line-height: 1.45; }
+.resume a { color: inherit; }
+.resume p { margin: 0.25rem 0; }
+.resume-head { text-align: center; }
+.resume-head h1 { font-size: 2.2rem; font-weight: 400; }
+.resume-head .headline { font-weight: 400; margin: 0.5rem 0; }
+.resume .contact { font-size: 0.88rem; }
+.resume section { border-top: 0; padding: 1rem 0 0; }
+.resume section > h2 { font-size: 1.15rem; text-transform: none; letter-spacing: 0; color: inherit; margin-bottom: 0.5rem; border-bottom: 1px solid currentColor; }
+.resume-role + .resume-role { margin-top: 0.9rem; }
+.resume h3 { font-size: 1em; }
+.resume h3 a { text-decoration: underline; }
+.resume .org { color: inherit; font-weight: 400; }
+.resume .role-head p { font-size: 1em; margin: 0; }
 .resume ul { padding-left: 1.1rem; margin: 0.25rem 0 0; }
-.resume li { margin: 0.2rem 0; }
-.resume p { margin: 0.2rem 0; }
+.resume li { margin: 0.25rem 0; }
 
 @media print {
   @page { size: letter; margin: 0.5in; }
-  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #ccc; --card: #fff; --accent: #1f3f99; color-scheme: light; }
+  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #ccc; --card: #fff; --accent: #000; color-scheme: light; }
   .no-print { display: none !important; }
-  body { font-size: 10pt; }
   .wrap.page { max-width: none; padding: 0; }
-  .resume { border: 0; padding: 0; font-size: 9.6pt; }
-  .resume a { color: inherit; }
+  .resume { border: 0; padding: 0; font-size: 9.6pt; line-height: 1.32; }
+  .resume section { padding-top: 0.6rem; }
   .resume-role, .resume li { break-inside: avoid; }
 }
 
@@ -119,4 +125,5 @@ section > h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.0
   .hero { flex-direction: column; align-items: flex-start; padding-top: 2.5rem; }
   .hero img { width: 96px; height: 96px; }
   .hero h1 { font-size: 1.8rem; }
+  .resume { padding: 1.5rem 1.25rem; }
 }

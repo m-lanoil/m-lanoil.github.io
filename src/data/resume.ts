@@ -21,21 +21,25 @@ export const profile = {
   ],
 };
 
-// Resume Skills line (owner-chosen 2026-12-01): keywords drawn from the bullets and
+// Resume Skills (owner-chosen 2026-12-01; five groups since 2026-12-30): keywords drawn from the bullets and
 // project shown on /resume, so each skill is backed on the page.
 export const resumeSkills: { label: string; items: string[] }[] = [
-  { label: 'AI/ML', items: ['Multi-Agent Systems', 'Agent Evaluation', 'Load Testing', 'Fault Injection', 'Quantization', 'Computer Vision', 'NLP', 'Data Engineering'] },
-  { label: 'Tools', items: ['Python', 'SQL', 'PyTorch', 'LangChain', 'vLLM', 'MCP', 'Claude Code', 'AWS', 'GitHub Actions'] },
+  { label: 'Languages', items: ['Python', 'SQL'] },
+  { label: 'LLMs & Agents', items: ['Multi-Agent Systems', 'MCP', 'Claude Code', 'LangChain', 'vLLM', 'Quantization', 'NLP'] },
+  { label: 'ML & Data', items: ['PyTorch', 'scikit-learn', 'ONNX', 'Computer Vision', 'Data Engineering'] },
+  { label: 'Testing & Evaluation', items: ['Agent Evaluation', 'Load Testing', 'Fault Injection', 'k6'] },
+  { label: 'Cloud & CI', items: ['AWS', 'GitHub Actions'] },
 ];
 
-// Projects section of /resume (master Proj-1). Same wording as the LinkedIn Projects entry (owner, 2026-12-11).
+// Projects section of /resume (master Proj-1 and Proj-2; owner-approved 2026-12-30).
 export const resumeProjects = [
-  {
-    name: 'claude-agents-harness',
-    url: 'https://github.com/m-lanoil/claude-agents-harness',
-    dates: 'March 2026 – November 2026',
-    text: 'Built a Claude Code multi-agent harness with Python, four FastMCP servers and an Agent SDK coordinator, routing human-approved task briefs to five sandboxed worker agents whose deliverables flag their own unsupported claims for human review, with offline tests in GitHub Actions CI.',
-  },
+  { name: 'claude-agents-harness', url: 'https://github.com/m-lanoil/claude-agents-harness', dates: 'March 2026 – November 2026', bullets: [
+    'Built a Claude Code multi-agent harness with Python, FastMCP servers and an Agent SDK coordinator that routes each task to one of five specialist agents and waits for human approval before the agent starts work.',
+    'Wrote offline pytest suites for the coordinator and MCP servers and ran them in GitHub Actions CI on every push, catching defects in the agent workflow without live model calls.',
+  ] },
+  { name: 'agent-harness-evals', url: 'https://github.com/m-lanoil/agent-harness-evals', dates: 'December 2026', bullets: [
+    'Built an evaluation pipeline in Python and SQLite that checks traces of real agent work against the agents\' operating rules, leading to two unhelpful rules being retired after human review.',
+  ] },
 ];
 
 export type Role = {
@@ -54,7 +58,7 @@ export const experience: Role[] = [
     dates: 'May 2026 – December 2026',
     location: 'Greater Vancouver, BC · Remote',
     bullets: [
-      { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an automated evaluation and load-testing suite for a live cloud-lab agent using k6, fault injection scripts, golden test cases, and adversarial evals, verifying graceful degradation by ensuring failures returned explicit errors or timeouts rather than hallucinations under load.' },
+      { label: 'Agent Evaluation & Load Testing', onResume: true, text: 'Built an automated evaluation and load-testing suite for a live cloud-lab agent using k6, fault injection, golden test cases and adversarial evals, verifying that failures under load returned explicit errors or timeouts, not hallucinations.' },
       { label: 'On-Prem LLM Inference', onResume: true, text: 'Owned a proof of concept benchmarking a 70B LLM on one RTX PRO 6000 Blackwell GPU with vLLM and FP8 quantization for a multi-user on-premises voice agent, achieving 19 tok/s per user (1.9× the 10 tok/s target).' },
       { label: 'Edge Computer Vision', onResume: true, text: 'Trained a ResNet18 classifier in PyTorch on AWS with 2,000+ site images and exported it to ONNX as the Jetson maritime PPE classification prototype, improving precision by 20 points and recall by 15 points over the baseline.' },
       { label: 'Pre-Sales & Technical Demos', onResume: true, text: 'Co-led a 45-minute technical demo of an internal healthcare triage app, walking a prospective client through 10+ technical criteria and architecture feasibility questions to secure a proof-of-concept request.' },
@@ -76,7 +80,7 @@ export const experience: Role[] = [
     dates: 'July 2023 – April 2024',
     location: 'Edmonton, AB',
     bullets: [
-      { onResume: true, text: 'Extracted subject–predicate–object relationships from 9 land-reclamation research reports using entity and relation extraction and knowledge-graph methods, visualized as Python network graphs to map environmental recovery dependencies.' },
+      { onResume: true, text: 'Extracted entity relationships from 9 land-reclamation research reports with NLP and knowledge-graph methods, mapping environmental recovery dependencies as Python network graphs.' },
     ],
   },
 ];
